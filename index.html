@@ -204,6 +204,20 @@ const absWeek = (off) => Math.floor(monday(off).getTime() / (7 * 864e5));
 const mealSrc = () => (isKid() ? MK : MA);
 const visible = (lib, mi, off) => { const f = M().fav[mi]; const out = f != null ? [f] : []; let c = 0; while (out.length < 3 && c < lib.length) { const idx = (3 * absWeek(off) + c) % lib.length; if (out.indexOf(idx) < 0) { out.push(idx); } c += 1; } return out; };
 const pickedPos = (mi, off) => M().picks[absWeek(off) + '|' + mi] || 0;
+const SA = [
+['Morning, with food',[['Vitamin D3','Absorbs best with a meal that has fat'],['Omega-3 fish oil','Take with breakfast'],['Multivitamin (optional)','Covers gaps when travel disrupts your meals']]],
+['Around training',[['Protein shake','Within an hour after lifting'],['Caffeine pre-workout (optional)','30-45 min before training. Skip it after mid-afternoon so sleep does not suffer.'],['Electrolytes (optional)','For long, sweaty sessions or a hot hotel gym']]],
+['Daily, any time',[['Creatine monohydrate','Optional, same time each day. Check with a doctor first if you have kidney concerns.']]],
+['Before bed',[['Magnesium','Can help with winding down']]],
+['Hotel weeks',[['Single-serve protein packets and a shaker','Easy to pack, keeps protein on track when meals are unpredictable']]],
+['Ask a doctor first',[['Testosterone boosters, fat burners, ashwagandha','Mixed evidence, and some can interact with medicines. Skip unless a doctor says yes.']]]
+];
+const SK = [
+['Food first',[['Regular meals and snacks','A mix of foods covers most of what he needs']]],
+['Morning, with breakfast',[['Child multivitamin','Only if his pediatrician says yes']]],
+['Ask his pediatrician first',[['Creatine, protein powder, pre-workout, fat burners','Skip these unless his pediatrician says otherwise']]]
+];
+
 const KEY = 'fit.v1';
 const CHECK = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3L12 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -212,7 +226,7 @@ let mem = null, saveOk = true;
 let S;
 try { const raw = localStorage.getItem(KEY); S = raw ? JSON.parse(raw) : fresh(); if (!S || S.v !== 1 || !S.prof || S.prof.length !== 3) { S = fresh(); } } catch (e) { S = fresh(); saveOk = false; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { saveOk = false; } };
-const ui = {wo:0,mview:'plan',rec:null,open:null,sel:null,backup:'',restore:'',msg:'',confirm:false};
+const ui = {pex:null,wo:0,mview:'plan',rec:null,open:null,sel:null,backup:'',restore:'',msg:'',confirm:false};
 
 const pad = (n) => (n < 10 ? '0' : '') + n;
 const dkey = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -241,7 +255,7 @@ function render() {
   const tabs = [['today','Today'],['week','Week'],['meals','Meals'],['supps','Supps'],['prog','Progress']];
   document.getElementById('nav').innerHTML = tabs.map((x) => '<button data-a="tab" data-v="' + x[0] + '"' + (S.tab === x[0] ? ' aria-current="page"' : '') + '>' + x[1] + '</button>').join('');
   const m = document.getElementById('main'), st = m.scrollTop;
-  m.innerHTML = ({today:vToday,week:vWeek,me:vMe,meals:vMeals,supps:vSoon,prog:vSoon})[S.tab]();
+  m.innerHTML = ({today:vToday,week:vWeek,me:vMe,meals:vMeals,supps:vSupps,prog:vProg})[S.tab]();
   m.scrollTop = st;
 }
 function vToday() {
@@ -337,6 +351,47 @@ function vMeals() {
   }
   return h + '</div>';
 }
+
+function vSupps() {
+  const kid = isKid();
+  let h = '<div class="col" style="gap:16px"><div class="warn">These are general suggestions, not medical advice. Confirm every supplement and dose with ' + (kid ? "Jett's pediatrician" : 'your doctor or pharmacist') + ' before starting, especially if you take medicines or have a health condition.</div>';
+  (kid ? SK : SA).forEach((g) => {
+    h += '<div class="col" style="gap:8px"><span class="acc" style="letter-spacing:.08em;text-transform:uppercase;font-size:12px">' + g[0] + '</span>' + g[1].map((x) => '<div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:2px"><span class="lbl">' + x[0] + '</span><span class="mute">' + x[1] + '</span></div>').join('') + '</div>';
+  });
+  return h + '</div>';
+}
+function liftNames() {
+  const pr = P(), last = {};
+  Object.keys(pr.sess).sort().forEach((d) => { const ex = pr.sess[d].ex || {}; Object.keys(ex).forEach((n) => { if (ex[n].some((x) => x.d && x.w > 0)) { last[n] = d; } }); });
+  return Object.keys(last).sort((a, b) => (last[a] < last[b] ? 1 : -1)).slice(0, 8);
+}
+function liftSeries(name) {
+  const pr = P(), out = [];
+  Object.keys(pr.sess).sort().forEach((d) => { const ex = (pr.sess[d].ex || {})[name]; if (!ex) { return; } const w = ex.filter((x) => x.d).map((x) => x.w); if (w.length) { out.push({d, top: Math.max.apply(null, w)}); } });
+  return out.slice(-6);
+}
+function vProg() {
+  const pr = P();
+  if (isKid()) {
+    const days = []; for (let i = 0; i < 7; i++) { const d = now(); d.setDate(d.getDate() - i); days.push(dkey(d)); }
+    let n = 0; days.forEach((k) => { const s = pr.sess[k]; if (s) { n += Object.keys(s.hab || {}).filter((x) => s.hab[x]).length; } });
+    return '<div class="card" style="background:var(--tint);padding:18px;display:flex;flex-direction:column;gap:8px;border:0"><span style="font-family:\'Space Grotesk\',sans-serif;font-size:30px;font-weight:700;color:var(--acc)">' + n + ' of 28</span><span style="font-size:14px;line-height:1.4">Habits checked off in the last 7 days. Jett\'s progress counts good habits and boxing days, never pounds or body weight.</span></div>';
+  }
+  const names = liftNames();
+  if (ui.pex == null || names.indexOf(ui.pex) < 0) { ui.pex = names[0] || null; }
+  let h = '<div class="col" style="gap:16px"><div class="col" style="gap:8px"><h2 class="h2">Strength</h2>';
+  if (!names.length) { h += '<span class="mute">Nothing yet. Check off a weighted set on Today and your best weight shows up here.</span>'; }
+  else {
+    h += '<div style="display:flex;flex-wrap:wrap;gap:8px">' + names.map((n, i) => '<button class="chip" data-a="pex" data-v="' + i + '" aria-pressed="' + (n === ui.pex) + '">' + n + '</button>').join('') + '</div>';
+    const ser = liftSeries(ui.pex), mx = Math.max.apply(null, ser.map((x) => x.top)), first = ser[0], lastp = ser[ser.length - 1];
+    const gain = lastp.top - first.top;
+    h += '<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px"><span style="font-family:\'Space Grotesk\',sans-serif;font-size:30px;font-weight:700;color:var(--acc)">' + (ser.length < 2 ? lastp.top + ' lb' : (gain >= 0 ? '+' : '') + gain + ' lb') + '</span><span class="mute">' + (ser.length < 2 ? 'Best set so far. Log another workout to see a trend.' : 'Top weight, ' + ser.length + ' workouts') + '</span><div role="img" aria-label="Top weight per workout" style="display:flex;align-items:flex-end;gap:10px;height:140px;padding-top:8px">' + ser.map((x, i) => '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px"><span style="font-size:12px;font-weight:600">' + x.top + '</span><div style="width:100%;border-radius:6px 6px 0 0;background:' + (i === ser.length - 1 ? 'var(--acc)' : '#B9CFCB') + ';height:' + Math.max(6, Math.round(100 * x.top / mx)) + 'px"></div><span style="font-size:12px;color:var(--mute)">' + (+x.d.slice(5, 7)) + '/' + (+x.d.slice(8)) + '</span></div>').join('') + '</div></div>';
+  }
+  h += '</div><div class="col" style="gap:8px"><h2 class="h2">Body log</h2><div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:10px"><label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600">Weight (lb)<input id="bw" inputmode="decimal" style="min-height:44px;border:2px solid #C9C4B8;border-radius:12px;padding:0 10px;font:inherit;font-size:16px"></label><label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600">Waist (in)<input id="bwa" inputmode="decimal" style="min-height:44px;border:2px solid #C9C4B8;border-radius:12px;padding:0 10px;font:inherit;font-size:16px"></label></div><button class="btn fill" data-a="bodysave">Save today</button></div>';
+  const body = (pr.body || []).slice(-5).reverse();
+  if (body.length) { h += body.map((b) => '<div class="card row" style="padding:10px 14px;font-size:14px"><span>' + (+b.d.slice(5, 7)) + '/' + (+b.d.slice(8)) + '</span><span>' + (b.wt != null ? b.wt + ' lb' : '') + (b.wt != null && b.wa != null ? ' · ' : '') + (b.wa != null ? b.wa + ' in' : '') + '</span></div>').join(''); }
+  return h + '<span class="mute">Optional. Scale weight alone can mislead, so waist matters for a defined look.</span></div></div>';
+}
 function vSoon() {
   const w = {supps:'Supplements and timing',prog:'Progress charts and the body log'}[S.tab];
   return '<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:6px"><span class="lbl">' + w + '</span><span class="mute">Coming in the next build step. Your workout log is already saving, so nothing here is lost.</span></div>';
@@ -369,6 +424,11 @@ document.addEventListener('click', (e) => {
   else if (a === 'mrec') { ui.rec = ui.rec === v ? null : v; }
   else if (a === 'mkeep') { const f = M().fav; if (f[pair[0]] === pair[1]) { delete f[pair[0]]; } else { f[pair[0]] = pair[1]; } ui.rec = null; }
   else if (a === 'gck') { const k = absWeek(ui.wo) + '|' + decodeURIComponent(v); const g = M().gck; if (g[k]) { delete g[k]; } else { g[k] = true; } }
+  else if (a === 'pex') { ui.pex = liftNames()[+v]; }
+  else if (a === 'bodysave') {
+    const wt = parseFloat((document.getElementById('bw') || {}).value), wa = parseFloat((document.getElementById('bwa') || {}).value);
+    if (!isNaN(wt) || !isNaN(wa)) { if (!pr.body) { pr.body = []; } const k = dkey(now()); pr.body = pr.body.filter((b) => b.d !== k); pr.body.push({d:k, wt: isNaN(wt) ? null : wt, wa: isNaN(wa) ? null : wa}); pr.body.sort((a2, b2) => (a2.d < b2.d ? -1 : 1)); }
+  }
   else if (a === 'goal') { pr.goal = +v; }
   else if (a === 'backup') { ui.restoring = false; ui.msg = ''; ui.backup = JSON.stringify(S); try { navigator.clipboard.writeText(ui.backup).then(() => { ui.msg = 'Copied. Paste it into a note to keep it.'; render(); }, () => { ui.msg = 'Could not copy automatically. Press and hold the text below to copy it.'; render(); }); } catch (err) { ui.msg = 'Could not copy automatically. Press and hold the text below to copy it.'; } }
   else if (a === 'restoreopen') { ui.restoring = true; ui.backup = ''; ui.confirm = false; ui.msg = ''; ui.pending = ''; }
