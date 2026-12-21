@@ -109,6 +109,101 @@ const ACC = ['#0F5C54','#1D4ED8','#6B3FA0'];
 const TINT = ['#E1EFEC','#E3EAFB','#EBE3F5'];
 const DAYAB = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const DAYFULL = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const MA = [
+['Breakfast',[
+['Steak and egg breakfast burritos','~750 kcal \u00b7 25 min \u00b7 batch','Large flour tortillas~4~Bakery;Eggs~8~Dairy;Sirloin steak~1 lb~Meat;Shredded cheddar~1.5 cups~Dairy;Salsa~1/2 cup~Pantry;Olive oil~1 tbsp~Pantry','Season the steak, sear 3-4 min per side, rest, then slice thin.|Scramble the eggs in the same pan until just set.|Fill tortillas with eggs, steak, cheese and salsa. Wrap in foil and refrigerate or freeze.'],
+['Sausage, egg and cheese bagels','~700 kcal \u00b7 20 min \u00b7 batch','Bagels~4~Bakery;Breakfast sausage patties~8~Meat;Eggs~4~Dairy;Cheddar slices~4~Dairy;Butter~1 tbsp~Dairy','Cook the sausage patties until browned.|Fry or scramble the eggs.|Build on toasted bagels with cheese. Wrap and refrigerate.'],
+['Peanut butter protein overnight oats','~650 kcal \u00b7 5 min prep','Rolled oats~2 cups~Pantry;Milk~3 cups~Dairy;Protein powder~4 scoops~Pantry;Peanut butter~1/2 cup~Pantry;Bananas~2~Produce','Divide oats, milk and protein powder into 4 jars.|Stir in the peanut butter.|Refrigerate overnight and top with sliced banana.']
+]],
+['Lunch',[
+['Chicken burrito bowls','~850 kcal \u00b7 35 min \u00b7 batch','Chicken thighs~2 lb~Meat;Rice~2 cups dry~Pantry;Black beans~2 cans~Pantry;Shredded cheddar~1 cup~Dairy;Salsa~1 cup~Pantry;Sour cream~1/2 cup~Dairy;Taco seasoning~2 tbsp~Pantry','Cook the rice. Season the chicken with taco seasoning, bake at 425 F for 25 min, then chop.|Warm the beans.|Layer rice, chicken, beans and cheese. Add salsa and sour cream when serving.'],
+['Turkey, bacon and avocado wraps','~800 kcal \u00b7 15 min','Large tortillas~4~Bakery;Deli turkey~1 lb~Meat;Bacon~8 slices~Meat;Avocados~2~Produce;Ranch dressing~1/4 cup~Pantry;Shredded lettuce~2 cups~Produce','Cook the bacon until crisp.|Spread ranch on the tortillas, then layer turkey, bacon, avocado and lettuce.|Roll tight, slice and wrap in foil.'],
+['Cheesy beef pasta bake','~900 kcal \u00b7 40 min \u00b7 batch','Ground beef~1.5 lb~Meat;Pasta~12 oz~Pantry;Marinara sauce~1 jar~Pantry;Shredded mozzarella~2 cups~Dairy;Italian seasoning~1 tbsp~Pantry','Boil the pasta. Brown the beef and drain.|Mix beef, pasta, marinara and seasoning in a baking dish.|Top with mozzarella and bake at 400 F for 15 min.']
+]],
+['Dinner',[
+['Steak bites, garlic potatoes, green beans','~850 kcal \u00b7 35 min','Sirloin steak~1.5 lb~Meat;Baby potatoes~2 lb~Produce;Green beans~12 oz~Produce;Butter~3 tbsp~Dairy;Garlic~4 cloves~Produce;Olive oil~2 tbsp~Pantry','Halve the potatoes, toss with oil and roast at 425 F for 15 min.|Add cubed steak and green beans to the pan and roast 12 more min.|Toss everything with melted garlic butter.'],
+['Slow-cooker chicken chili','~700 kcal \u00b7 10 min prep \u00b7 batch','Chicken breasts~2 lb~Meat;Kidney beans~2 cans~Pantry;Corn~1 can~Pantry;Salsa~1 jar~Pantry;Cream cheese~4 oz~Dairy;Chili seasoning~2 tbsp~Pantry','Add the chicken, beans, corn, salsa and seasoning to the slow cooker.|Cook on low 6-8 hrs, then shred the chicken.|Stir in the cream cheese until melted.'],
+['Teriyaki chicken and rice stir-fry','~800 kcal \u00b7 25 min','Chicken thighs~2 lb~Meat;Rice~2 cups dry~Pantry;Bell peppers~3~Produce;Snap peas~8 oz~Produce;Teriyaki sauce~1 cup~Pantry;Sesame oil~1 tbsp~Pantry','Cook the rice.|Sear sliced chicken in sesame oil for 8 min.|Add peppers, snap peas and teriyaki sauce and simmer 4 min. Serve over rice.']
+]],
+['Snack',[
+['Jerky and mixed nuts','~500 kcal \u00b7 2 min','Beef jerky~8 oz~Pantry;Mixed nuts~2 cups~Pantry','Mix the jerky and nuts in a bowl.|Split into 4 snack bags.|Grab one with a piece of fruit.'],
+['Peanut butter banana protein shake','~600 kcal \u00b7 3 min','Milk~4 cups~Dairy;Protein powder~4 scoops~Pantry;Peanut butter~4 tbsp~Pantry;Bananas~2~Produce;Rolled oats~1 cup~Pantry','Add the milk, protein powder, peanut butter, banana and oats to a blender.|Blend until smooth.|Drink within an hour after training.'],
+['Avocado toast and hard-boiled eggs','~450 kcal \u00b7 15 min','Bread~8 slices~Bakery;Avocados~2~Produce;Eggs~8~Dairy;Everything seasoning~1 tbsp~Pantry','Boil the eggs 10 min, then cool and peel.|Mash the avocado with salt and seasoning.|Spread on toast and top with sliced eggs.']
+]]
+];
+const MK = [
+['Breakfast',[
+['Scrambled eggs, toast, fruit','10 min','Eggs~8~Dairy;Bread~8 slices~Bakery;Butter~1 tbsp~Dairy;Strawberries~1 lb~Produce','Whisk the eggs and scramble in butter over medium-low heat.|Toast the bread.|Serve with strawberries.'],
+['Oatmeal, banana, peanut butter','5 min','Rolled oats~2 cups~Pantry;Milk~3 cups~Dairy;Bananas~2~Produce;Peanut butter~4 tbsp~Pantry','Simmer the oats in milk for 5 min.|Stir in the peanut butter.|Top with sliced banana.'],
+['Yogurt parfait with granola','3 min','Vanilla Greek yogurt~32 oz~Dairy;Granola~1 cup~Pantry;Blueberries~1 pint~Produce;Honey~2 tbsp~Pantry','Layer yogurt in cups.|Add blueberries and honey.|Top with granola right before eating.']
+]],
+['Lunch',[
+['Turkey and cheese sandwich + apple','5 min','Bread~8 slices~Bakery;Deli turkey~12 oz~Meat;Cheese slices~4~Dairy;Apples~4~Produce','Layer turkey and cheese on the bread.|Slice the apples.|Pack together.'],
+['Chicken quesadilla','10 min','Tortillas~4~Bakery;Cooked chicken~2 cups~Meat;Shredded cheese~2 cups~Dairy;Salsa~1/2 cup~Pantry','Fill half of each tortilla with chicken and cheese.|Fold and toast in a dry pan 2-3 min per side.|Cut into wedges and serve with salsa.'],
+['Pasta with meat sauce','Batch','Ground beef~1 lb~Meat;Pasta~12 oz~Pantry;Marinara sauce~1 jar~Pantry;Parmesan~1/2 cup~Dairy','Boil the pasta.|Brown the beef, add marinara and simmer 10 min.|Mix with the pasta and top with parmesan.']
+]],
+['After boxing',[
+['Chocolate milk + banana','2 min','Chocolate milk~1/2 gallon~Dairy;Bananas~4~Produce','Pour a glass of chocolate milk.|Peel a banana.|Have both within an hour after boxing.'],
+['Turkey roll-ups + crackers','5 min','Deli turkey~8 oz~Meat;Cheese slices~4~Dairy;Crackers~1 box~Pantry','Lay cheese on the turkey slices.|Roll them up.|Serve with crackers.'],
+['Fruit smoothie','5 min','Frozen strawberries~16 oz~Produce;Bananas~2~Produce;Milk~2 cups~Dairy;Greek yogurt~1 cup~Dairy','Add everything to a blender.|Blend until smooth.|Pour into cups.']
+]],
+['Dinner',[
+['Baked chicken, rice, green beans','35 min','Chicken thighs~2 lb~Meat;Rice~2 cups dry~Pantry;Green beans~12 oz~Produce;Olive oil~1 tbsp~Pantry','Bake the seasoned chicken at 425 F for 25 min.|Cook the rice.|Steam the green beans and serve together.'],
+['Build-your-own beef tacos','20 min','Ground beef~1 lb~Meat;Taco shells~12~Bakery;Taco seasoning~2 tbsp~Pantry;Shredded cheese~1 cup~Dairy;Lettuce~1 head~Produce','Brown the beef with taco seasoning.|Warm the shells.|Set out the toppings and let Jett build his own.'],
+['Sheet-pan sausage + potatoes','30 min','Smoked sausage~14 oz~Meat;Baby potatoes~2 lb~Produce;Carrots~1 lb~Produce;Olive oil~2 tbsp~Pantry','Chop everything into bite-size pieces.|Toss with oil, salt and pepper on a sheet pan.|Roast at 425 F for 25 min.']
+]]
+];
+MA[0][1].push(
+['Bacon, egg and cheese breakfast tacos','~720 kcal \u00b7 20 min','Small flour tortillas~8~Bakery;Eggs~8~Dairy;Bacon~8 slices~Meat;Shredded cheddar~1 cup~Dairy;Salsa~1/2 cup~Pantry','Cook the bacon until crisp and crumble it.|Scramble the eggs.|Fill the tortillas with eggs, bacon, cheese and salsa.'],
+['Ham and cheese omelet with hash browns','~700 kcal \u00b7 20 min','Eggs~8~Dairy;Diced ham~8 oz~Meat;Shredded cheddar~1 cup~Dairy;Frozen hash browns~1 bag~Pantry;Butter~2 tbsp~Dairy','Crisp the hash browns in a pan or the oven.|Whisk the eggs, cook in butter, add ham and cheese, and fold.|Serve with the hash browns.'],
+['Peanut butter banana French toast','~780 kcal \u00b7 20 min','Thick bread~8 slices~Bakery;Eggs~4~Dairy;Milk~1/2 cup~Dairy;Peanut butter~1/2 cup~Pantry;Bananas~2~Produce;Maple syrup~1/4 cup~Pantry;Butter~1 tbsp~Dairy','Whisk the eggs and milk, then soak the bread.|Pan-fry each side in butter until golden.|Top with peanut butter, sliced banana and syrup.']
+);
+MA[1][1].push(
+['Loaded chicken quesadillas','~850 kcal \u00b7 20 min','Large tortillas~4~Bakery;Cooked chicken~3 cups~Meat;Shredded Mexican cheese~2 cups~Dairy;Black beans~1 can~Pantry;Sour cream~1/2 cup~Dairy','Mix the chicken and beans.|Fill the tortillas with the mix and cheese.|Toast in a pan until crisp and serve with sour cream.'],
+['Italian sub sandwiches','~900 kcal \u00b7 10 min','Sub rolls~4~Bakery;Sliced salami~8 oz~Meat;Sliced ham~8 oz~Meat;Provolone slices~8~Dairy;Banana peppers~1 jar~Pantry;Italian dressing~1/4 cup~Pantry;Shredded lettuce~2 cups~Produce','Split the rolls.|Layer meats, cheese, peppers and lettuce.|Drizzle with Italian dressing and wrap tight.'],
+['Pesto chicken pasta','~900 kcal \u00b7 30 min','Chicken breasts~1.5 lb~Meat;Pasta~12 oz~Pantry;Basil pesto~1/2 cup~Pantry;Parmesan~1/2 cup~Dairy;Cherry tomatoes~1 pint~Produce;Olive oil~1 tbsp~Pantry','Boil the pasta.|Sear sliced chicken in oil until cooked through.|Toss with the pasta, pesto, tomatoes and parmesan.']
+);
+MA[2][1].push(
+['Garlic butter chicken thighs, rice and corn','~850 kcal \u00b7 35 min','Chicken thighs~2 lb~Meat;Rice~2 cups dry~Pantry;Frozen corn~12 oz~Pantry;Butter~4 tbsp~Dairy;Garlic~4 cloves~Produce','Sear the seasoned thighs, then bake at 425 F for 20 min.|Cook the rice and warm the corn.|Spoon garlic butter over the chicken and serve.'],
+['Smash burgers with oven fries','~950 kcal \u00b7 30 min','Ground beef~1.5 lb~Meat;Burger buns~4~Bakery;Cheddar slices~4~Dairy;Frozen fries~1 bag~Pantry;Burger sauce~1/4 cup~Pantry;Lettuce~1 head~Produce','Bake the fries as the bag says.|Smash beef balls on a hot pan, top with cheese and cook 2 min per side.|Build the burgers with sauce and lettuce.'],
+['Creamy Tuscan sausage pasta','~900 kcal \u00b7 30 min','Italian sausage~1 lb~Meat;Pasta~12 oz~Pantry;Heavy cream~1 cup~Dairy;Spinach~5 oz~Produce;Sun-dried tomatoes~1/2 cup~Pantry;Parmesan~1/2 cup~Dairy','Boil the pasta.|Brown the sausage, add cream, spinach and tomatoes and simmer 5 min.|Toss with the pasta and parmesan.']
+);
+MA[3][1].push(
+['Turkey and cheese roll-ups with chips','~400 kcal \u00b7 5 min','Deli turkey~8 oz~Meat;Cheese slices~8~Dairy;Tortilla chips~1 bag~Pantry;Guacamole~8 oz~Produce','Wrap cheese in the turkey slices.|Scoop guacamole into a cup.|Serve with chips.'],
+['Peanut butter and honey sandwich','~550 kcal \u00b7 3 min','Bread~8 slices~Bakery;Peanut butter~1/2 cup~Pantry;Honey~1/4 cup~Pantry;Bananas~2~Produce','Spread peanut butter on the bread.|Drizzle with honey and add banana slices.|Close and slice.'],
+['Trail mix with dark chocolate','~520 kcal \u00b7 2 min','Mixed nuts~2 cups~Pantry;Dried cranberries~1 cup~Pantry;Dark chocolate chips~1/2 cup~Pantry','Mix everything in a bowl.|Split into 4 bags.|Grab one with a protein shake.']
+);
+MK[0][1].push(
+['Pancakes with fruit','15 min','Pancake mix~2 cups~Pantry;Eggs~2~Dairy;Milk~1 cup~Dairy;Strawberries~1 lb~Produce;Maple syrup~1/4 cup~Pantry','Mix the batter.|Cook the pancakes on a hot griddle.|Top with strawberries and a little syrup.'],
+['Egg and cheese breakfast sandwich','10 min','English muffins~4~Bakery;Eggs~4~Dairy;Cheese slices~4~Dairy;Butter~1 tbsp~Dairy','Toast the muffins.|Fry the eggs in butter.|Stack with cheese.'],
+['Banana peanut butter toast','5 min','Bread~8 slices~Bakery;Peanut butter~4 tbsp~Pantry;Bananas~2~Produce;Honey~1 tbsp~Pantry','Toast the bread.|Spread on the peanut butter.|Top with banana and honey.']
+);
+MK[1][1].push(
+['Ham and cheese roll-ups with fruit','5 min','Deli ham~8 oz~Meat;Cheese slices~4~Dairy;Grapes~1 lb~Produce;Crackers~1 box~Pantry','Wrap cheese in the ham.|Wash the grapes.|Pack with crackers.'],
+['Mac and cheese with chicken','Batch','Macaroni~12 oz~Pantry;Shredded cheddar~2 cups~Dairy;Milk~1 cup~Dairy;Cooked chicken~2 cups~Meat;Butter~2 tbsp~Dairy','Boil the macaroni.|Stir in butter, milk and cheese until creamy.|Mix in the chicken.'],
+['Bean and cheese burritos','10 min','Tortillas~4~Bakery;Refried beans~1 can~Pantry;Shredded cheese~1 cup~Dairy;Rice~1 cup dry~Pantry','Cook the rice and warm the beans.|Fill the tortillas with beans, rice and cheese.|Roll up and toast in a pan.']
+);
+MK[2][1].push(
+['Peanut butter banana sandwich','5 min','Bread~8 slices~Bakery;Peanut butter~4 tbsp~Pantry;Bananas~2~Produce','Spread peanut butter on the bread.|Add banana slices.|Close and cut in half.'],
+['Yogurt and berries','2 min','Greek yogurt~32 oz~Dairy;Blueberries~1 pint~Produce;Honey~2 tbsp~Pantry','Spoon yogurt into cups.|Add the berries.|Drizzle with honey.'],
+['Cheese quesadilla slices','5 min','Tortillas~4~Bakery;Shredded cheese~2 cups~Dairy','Sprinkle cheese on half of each tortilla.|Fold and toast until melted.|Cut into wedges.']
+);
+MK[3][1].push(
+['Chicken tenders and sweet potato fries','30 min','Chicken tenders~1.5 lb~Meat;Sweet potatoes~2~Produce;Breadcrumbs~1 cup~Pantry;Eggs~2~Dairy;Olive oil~2 tbsp~Pantry','Dip the tenders in egg and breadcrumbs.|Toss sweet potato wedges in oil.|Bake both at 425 F for 20 min.'],
+['Spaghetti and meatballs','30 min','Frozen meatballs~1 bag~Meat;Spaghetti~12 oz~Pantry;Marinara sauce~1 jar~Pantry;Parmesan~1/2 cup~Dairy','Boil the spaghetti.|Heat the meatballs in marinara.|Serve with parmesan.'],
+['Teriyaki chicken and rice','25 min','Chicken thighs~1.5 lb~Meat;Rice~2 cups dry~Pantry;Teriyaki sauce~3/4 cup~Pantry;Carrots~1 lb~Produce','Cook the rice.|Cook chicken pieces and carrots in a pan.|Add teriyaki sauce and simmer 4 min.']
+);
+
+const GM = ['Big savory meals sized to keep you lean while keeping muscle.','Extra-large portions at lunch and dinner to fuel growth.','Lighter, filling picks with plenty of protein.'];
+const AISLES = ['Produce','Meat','Dairy','Bakery','Pantry'];
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const parseIng = (s) => s.split(';').map((x) => x.split('~'));
+const M = () => { const pr = P(); if (!pr.meal) { pr.meal = {picks:{},fav:{},gck:{}}; } return pr.meal; };
+const monday = (off) => { const d = now(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - todayIdx() + 7 * off); return d; };
+const absWeek = (off) => Math.floor(monday(off).getTime() / (7 * 864e5));
+const mealSrc = () => (isKid() ? MK : MA);
+const visible = (lib, mi, off) => { const f = M().fav[mi]; const out = f != null ? [f] : []; let c = 0; while (out.length < 3 && c < lib.length) { const idx = (3 * absWeek(off) + c) % lib.length; if (out.indexOf(idx) < 0) { out.push(idx); } c += 1; } return out; };
+const pickedPos = (mi, off) => M().picks[absWeek(off) + '|' + mi] || 0;
 const KEY = 'fit.v1';
 const CHECK = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3L12 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -117,7 +212,7 @@ let mem = null, saveOk = true;
 let S;
 try { const raw = localStorage.getItem(KEY); S = raw ? JSON.parse(raw) : fresh(); if (!S || S.v !== 1 || !S.prof || S.prof.length !== 3) { S = fresh(); } } catch (e) { S = fresh(); saveOk = false; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { saveOk = false; } };
-const ui = {open:null,sel:null,backup:'',restore:'',msg:'',confirm:false};
+const ui = {wo:0,mview:'plan',rec:null,open:null,sel:null,backup:'',restore:'',msg:'',confirm:false};
 
 const pad = (n) => (n < 10 ? '0' : '') + n;
 const dkey = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -146,7 +241,7 @@ function render() {
   const tabs = [['today','Today'],['week','Week'],['meals','Meals'],['supps','Supps'],['prog','Progress']];
   document.getElementById('nav').innerHTML = tabs.map((x) => '<button data-a="tab" data-v="' + x[0] + '"' + (S.tab === x[0] ? ' aria-current="page"' : '') + '>' + x[1] + '</button>').join('');
   const m = document.getElementById('main'), st = m.scrollTop;
-  m.innerHTML = ({today:vToday,week:vWeek,me:vMe,meals:vSoon,supps:vSoon,prog:vSoon})[S.tab]();
+  m.innerHTML = ({today:vToday,week:vWeek,me:vMe,meals:vMeals,supps:vSoon,prog:vSoon})[S.tab]();
   m.scrollTop = st;
 }
 function vToday() {
@@ -208,8 +303,42 @@ function vMe() {
   if (ui.restoring) { h += '<span class="mute">Paste your backup text here. This replaces everything on this phone.</span><textarea id="rs" aria-label="Paste backup text">' + (ui.pending || '') + '</textarea><button class="btn fill" data-a="dorestore">' + (ui.confirm ? 'Tap again to replace everything' : 'Restore from this text') + '</button>' + (ui.msg && !ui.backup ? '<span class="mute">' + ui.msg + '</span>' : ''); }
   return h + '</div></div>';
 }
+
+function vMeals() {
+  const src = mealSrc(), off = ui.wo, wk = absWeek(off), kid = isKid(), md = monday(off);
+  let h = '<div class="col" style="gap:14px"><div class="seg"><button data-a="mview" data-v="plan" aria-pressed="' + (ui.mview === 'plan') + '">Meal options</button><button data-a="mview" data-v="groc" aria-pressed="' + (ui.mview === 'groc') + '">Grocery list</button></div>';
+  h += '<div class="card" style="display:flex;align-items:center;gap:8px;padding:4px"><button class="step" style="border:0" data-a="wo" data-v="-1" aria-label="Previous week">&lt;</button><span style="flex:1;text-align:center;display:flex;flex-direction:column"><span class="lbl">Week of ' + MON[md.getMonth()] + ' ' + md.getDate() + '</span><span class="mute">' + (off === 0 ? 'This week. New options every Monday.' : 'Preview of a future week') + '</span></span><button class="step" style="border:0" data-a="wo" data-v="1" aria-label="Next week">&gt;</button></div>';
+  if (ui.mview === 'plan') {
+    h += '<span class="mute">' + (kid ? 'Simple, filling, no counting. Tap Keep to hold a favorite every week.' : 'Pick one option per meal. ' + GM[P().goal] + ' Calories are rough estimates. Tap Keep to hold a favorite every week.') + '</span>';
+    src.forEach((m, mi) => {
+      h += '<div class="col" style="gap:8px"><h2 class="h2">' + m[0] + '</h2>';
+      const vis = visible(m[1], mi, off), pp = pickedPos(mi, off);
+      vis.forEach((li, pos) => {
+        const o = m[1][li], on = pp === pos, key = wk + '|' + mi + '|' + pos, showR = ui.rec === key, kept = M().fav[mi] === li;
+        h += '<div style="border:2px solid ' + (on ? 'var(--acc)' : '#E3DFD6') + ';background:' + (on ? 'var(--tint)' : '#fff') + ';border-radius:14px;overflow:hidden"><div style="display:flex;align-items:center"><button data-a="mpick" data-v="' + mi + ',' + pos + '" aria-pressed="' + on + '" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;min-height:56px;justify-content:center;padding:10px 6px 10px 14px"><span class="lbl">' + o[0] + '</span><span class="mute">' + (kid ? o[1].replace(/~\d+ kcal \u00b7 /, '') : o[1]) + '</span></button><button class="acc" data-a="mrec" data-v="' + key + '" aria-expanded="' + showR + '" style="min-height:44px;padding:0 8px;font-size:14px">' + (showR ? 'Hide' : 'Recipe') + '</button><button class="acc" data-a="mkeep" data-v="' + mi + ',' + li + '" aria-pressed="' + kept + '" style="min-height:44px;padding:0 12px 0 4px;font-size:14px">' + (kept ? 'Kept' : 'Keep') + '</button></div>';
+        if (showR) {
+          h += '<div style="padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;border-top:1px solid #E3DFD6;background:#fff"><span class="acc" style="letter-spacing:.08em;text-transform:uppercase;font-size:12px">Ingredients, makes 4</span>' + parseIng(o[2]).map((x) => '<div class="row" style="gap:12px;font-size:14px"><span>' + x[0] + '</span><span class="mute" style="flex:none">' + x[1] + '</span></div>').join('') + '<span class="acc" style="letter-spacing:.08em;text-transform:uppercase;font-size:12px;margin-top:6px">Steps</span>' + o[3].split('|').map((t, i) => '<div style="display:flex;gap:10px;font-size:14px;line-height:1.4"><b style="color:var(--acc);flex:none">' + (i + 1) + '</b><span>' + t + '</span></div>').join('') + '</div>';
+        }
+        h += '</div>';
+      });
+      h += '</div>';
+    });
+  } else {
+    const map = {};
+    src.forEach((m, mi) => { const li = visible(m[1], mi, off)[pickedPos(mi, off)]; parseIng(m[1][li][2]).forEach((x) => { const k = x[2] + '|' + x[0]; if (!map[k]) { map[k] = {aisle:x[2],name:x[0],qty:[]}; } map[k].qty.push(x[1]); }); });
+    const all = Object.keys(map).map((k) => map[k]);
+    const chk = (n) => !!M().gck[wk + '|' + n];
+    const total = all.length, got = all.filter((g) => chk(g.name)).length;
+    h += '<span class="mute">Built from the options you picked this week. ' + got + ' of ' + total + ' items checked.</span>';
+    AISLES.forEach((a) => {
+      const items = all.filter((g) => g.aisle === a); if (!items.length) { return; }
+      h += '<div class="col" style="gap:6px"><span class="acc" style="letter-spacing:.08em;text-transform:uppercase;font-size:12px">' + a + '</span>' + items.map((g) => { const on = chk(g.name); return '<button class="card" data-a="gck" data-v="' + encodeURIComponent(g.name) + '" aria-pressed="' + on + '" style="display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 14px;width:100%"><span class="box' + (on ? ' on' : '') + '" style="width:22px;height:22px">' + (on ? CHECK : '') + '</span><span style="flex:1;min-width:0;font-size:15px;' + (on ? 'text-decoration:line-through;color:#8A908C' : '') + '">' + g.name + '</span><span class="mute" style="flex:none">' + g.qty.join(' + ') + '</span></button>'; }).join('') + '</div>';
+    });
+  }
+  return h + '</div>';
+}
 function vSoon() {
-  const w = {meals:'Meals, recipes and the grocery list',supps:'Supplements and timing',prog:'Progress charts and the body log'}[S.tab];
+  const w = {supps:'Supplements and timing',prog:'Progress charts and the body log'}[S.tab];
   return '<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:6px"><span class="lbl">' + w + '</span><span class="mute">Coming in the next build step. Your workout log is already saving, so nothing here is lost.</span></div>';
 }
 
@@ -234,6 +363,12 @@ document.addEventListener('click', (e) => {
     if (v === 'Cheat') { pr.week = pr.week.map((x) => (x === 'Cheat' ? 'Rest' : x)); }
     pr.week[ui.sel] = v; ui.sel = null;
   }
+  else if (a === 'mview') { ui.mview = v; ui.rec = null; }
+  else if (a === 'wo') { ui.wo = Math.max(0, Math.min(7, ui.wo + +v)); ui.rec = null; }
+  else if (a === 'mpick') { M().picks[absWeek(ui.wo) + '|' + pair[0]] = pair[1]; }
+  else if (a === 'mrec') { ui.rec = ui.rec === v ? null : v; }
+  else if (a === 'mkeep') { const f = M().fav; if (f[pair[0]] === pair[1]) { delete f[pair[0]]; } else { f[pair[0]] = pair[1]; } ui.rec = null; }
+  else if (a === 'gck') { const k = absWeek(ui.wo) + '|' + decodeURIComponent(v); const g = M().gck; if (g[k]) { delete g[k]; } else { g[k] = true; } }
   else if (a === 'goal') { pr.goal = +v; }
   else if (a === 'backup') { ui.restoring = false; ui.msg = ''; ui.backup = JSON.stringify(S); try { navigator.clipboard.writeText(ui.backup).then(() => { ui.msg = 'Copied. Paste it into a note to keep it.'; render(); }, () => { ui.msg = 'Could not copy automatically. Press and hold the text below to copy it.'; render(); }); } catch (err) { ui.msg = 'Could not copy automatically. Press and hold the text below to copy it.'; } }
   else if (a === 'restoreopen') { ui.restoring = true; ui.backup = ''; ui.confirm = false; ui.msg = ''; ui.pending = ''; }
