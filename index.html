@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fit plan</title>
+<meta name="claude:search" content="A private three-profile fitness planner for a phone. Pick a profile, see today's workout, log reps and weight for each set, change the weekly split, and back up or restore your data. Looks like a simple workout log app with big tap targets.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0F5C54">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fit plan">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#F6F4EF;--card:#fff;--line:#E3DFD6;--ink:#1B1F1D;--mute:#5B625F;--seg:#E9E5DA;--acc:#0F5C54;--tint:#E1EFEC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;margin:0;padding:0;text-align:left;background:none;border:0}
+button:focus-visible,textarea:focus-visible{outline:3px solid #141413;outline-offset:2px}
+h1,h2{font-family:'Space Grotesk',sans-serif;margin:0}
+#app{max-width:480px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column}
+#top{flex:none;padding:calc(12px + env(safe-area-inset-top)) 20px 10px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between}
+.seg{display:flex;gap:6px;padding:4px;background:var(--seg);border-radius:14px}
+.seg button{flex:1;height:44px;border-radius:10px;text-align:center;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+#main{flex:1;min-height:0;overflow-y:auto;padding:4px 20px 20px}
+nav{flex:none;display:flex;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line)}
+nav button{flex:1;text-align:center;font-weight:600;font-size:13px;color:var(--mute);border-top:3px solid transparent}
+nav button[aria-current=page]{color:var(--acc);border-top-color:var(--acc)}
+.col{display:flex;flex-direction:column;gap:10px}
+.hero{background:var(--acc);color:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.hero .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.hero .t{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;line-height:1.1}
+.bar{margin-top:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.3)}
+.bar i{display:block;height:8px;border-radius:4px;background:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item{display:flex;gap:14px;align-items:center;min-height:56px;padding:10px 14px;width:100%}
+.box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #8A908C;background:#fff;display:flex;align-items:center;justify-content:center}
+.box.on{background:var(--acc);border-color:var(--acc)}
+.mute{font-size:13px;color:var(--mute);line-height:1.4}
+.lbl{font-weight:600;font-size:15px}
+.acc{color:var(--acc);font-weight:600;font-size:13px;flex:none}
+.sets{padding:2px 14px 14px;border-top:1px solid #EFEBE2;display:flex;flex-direction:column;gap:6px}
+.setrow{display:flex;flex-direction:column;gap:2px;padding-top:6px}
+.step{width:44px;height:44px;border-radius:12px;border:2px solid #C9C4B8;background:#fff;text-align:center;font-size:20px;font-weight:700;flex:none}
+.val{text-align:center;font-weight:600;font-size:15px}
+.tag{font-size:12px;font-weight:600;color:var(--acc);background:var(--tint);border-radius:8px;padding:2px 8px}
+.btn{min-height:44px;border-radius:12px;border:2px solid var(--acc);background:#fff;color:var(--acc);text-align:center;font-weight:600;font-size:14px;padding:0 14px}
+.btn.fill{background:var(--acc);color:#fff}
+.btn.grey{border-color:#C9C4B8;color:var(--ink)}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--acc);background:#fff;color:var(--acc);font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff}
+.day{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 14px;border-radius:14px;width:100%;background:#fff;border:2px solid var(--line)}
+.day[aria-expanded=true]{border-color:var(--acc);background:var(--tint)}
+.dn{width:36px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;color:var(--acc)}
+.warn{background:#FBEFD5;border:1px solid #E5C77F;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4}
+textarea{width:100%;min-height:90px;border:2px solid #C9C4B8;border-radius:12px;padding:10px;font:inherit;font-size:13px}
+.h2{font-size:18px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="top">
+<div class="row"><h1 id="ttl" style="font-size:28px;font-weight:700">Fit plan</h1><button id="gear" data-a="tab" data-v="me" style="min-height:44px;padding:0 4px;font-size:14px;font-weight:600;color:var(--acc)">Settings</button></div>
+<div class="seg" id="profs" role="group" aria-label="Profile"></div>
+</div>
+<div id="main"></div>
+<nav id="nav"></nav>
+</div>
+<script>
+const TYPES = {
+Chest:{n:'Chest',t:'Chest day',d:'Chest, shoulders, triceps'},
+Back:{n:'Back',t:'Back day',d:'Back, biceps'},
+Legs:{n:'Legs',t:'Leg day',d:'Quads, hamstrings, calves'},
+Abs:{n:'Abs',t:'Abs + conditioning',d:'Core and intervals'},
+Full:{n:'Full body',t:'Full-body day',d:'Compound lifts and conditioning'},
+Rest:{n:'Rest',t:'Active rest',d:'Walk and stretch'},
+Cheat:{n:'Cheat day',t:'Cheat day',d:'Eat what you enjoy, no tracking'},
+Boxing:{n:'Boxing',t:'Boxing day',d:'Practice and technique'},
+Sparring:{n:'Sparring',t:'Sparring day',d:'No extra workouts today'},
+Mobility:{n:'Boxing + stretch',t:'Boxing + stretch',d:'Practice and light mobility'},
+Off:{n:'Rest',t:'Rest day',d:'Play and recover'}
+};
+const RC = {Rest:[['30-minute walk','Easy pace'],['Stretch or foam roll','10 min']],Cheat:[['Enjoy your favorite meals','No tracking today'],['Still drink water','All day']]};
+const HOME = Object.assign({
+Chest:[['Barbell bench press',4,8,95],['Incline dumbbell press',3,10,40],['Dumbbell fly',3,12,20],['Push-ups',3,15,0],['Dumbbell shoulder press',3,10,30],['Triceps extension',3,12,25]],
+Back:[['Pull-ups',4,8,0],['Barbell row',4,8,85],['One-arm dumbbell row',3,10,55],['Rear-delt fly',3,12,15],['Dumbbell curls',3,12,25],['Hammer curls',3,12,25]],
+Legs:[['Barbell squat',4,8,115],['Barbell Romanian deadlift',4,8,105],['Leg extension machine',3,12,70],['Leg curl machine',3,12,60],['Dumbbell walking lunges',3,12,30],['Calf raises',4,15,40]],
+Abs:[['Hanging knee raises',4,12,0],['Plank',3,60,0,'sec'],['Russian twists',3,20,15],['Dead bug',3,12,0],['Intervals: jump rope or sprints',1,15,0,'min']],
+Full:[['Dumbbell thrusters',4,10,35],['Pull-ups',3,8,0],['Push-ups',3,15,0],['Goblet squat',3,12,50],['Dumbbell swings',3,15,40],['Plank',3,45,0,'sec']]
+}, RC);
+const HOTEL = Object.assign({
+Chest:[['Dumbbell bench press',4,10,45],['Multi-gym chest press',3,10,80],['Incline dumbbell press',3,10,35],['Cable fly',3,12,25],['Dumbbell shoulder press',3,10,30],['Cable triceps pushdown',3,12,40]],
+Back:[['Cable pulldown',4,10,100],['One-arm dumbbell row',3,10,55],['Rear-delt fly',3,12,15],['Cable curl',3,12,40],['Hammer curls',3,12,25]],
+Legs:[['Multi-gym leg press',4,10,180],['Goblet squat',3,12,50],['Leg extension',3,12,70],['Leg curl',3,12,60],['Dumbbell Romanian deadlift',3,10,50],['Calf raises on leg press',4,15,90]],
+Abs:[['Plank',3,60,0,'sec'],['Russian twists',3,20,15],['Dead bug',3,12,0],['Treadmill intervals',1,15,0,'min']],
+Full:[['Dumbbell thrusters',4,10,30],['Push-ups',3,15,0],['Goblet squat',3,12,45],['Dumbbell swings',3,15,35],['Plank',3,45,0,'sec']]
+}, RC);
+const THIRD = {Boxing:['Boxing practice','Mon to Fri, football is paused'],Sparring:['Sparring practice','Skip extra workouts today'],Mobility:['Boxing practice','Plus 10 minutes of stretching'],Off:['Play outside','Free play counts']};
+const kidItems = (k) => [['Eat a real breakfast','Eggs, oatmeal, or yogurt'],['Drink water','At school and at practice'],THIRD[k],['Lights out on time','Sleep is when he recovers']];
+const ADULT = ['Chest','Back','Legs','Abs','Full','Rest','Cheat'];
+const KIDW = ['Boxing','Sparring','Boxing','Sparring','Boxing','Off','Off'];
+const GOALS = [['Toned and defined','Build muscle','Lose fat'],['Build strength safely','Boxing energy','Simple habits']];
+const GNOTE = [['Defined: 8-12 reps, 60-90 sec rest, big savory meals sized to stay lean.','Muscle: 6-10 reps, heavier weights, 2 min rest, extra calories.','Fat loss: 12-15 reps, 45 sec rest, extra intervals.'],['Strength: bodyweight and play, no max lifts.','Boxing energy: fuel before and after practice.','Habits: simple routines, no numbers.']];
+const NAMES = ['Brother','Jett','Virginia'];
+const ACC = ['#0F5C54','#1D4ED8','#6B3FA0'];
+const TINT = ['#E1EFEC','#E3EAFB','#EBE3F5'];
+const DAYAB = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const DAYFULL = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const KEY = 'fit.v1';
+const CHECK = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3L12 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const fresh = () => ({v:1,p:0,tab:'today',prof:[0,1,2].map((i) => ({goal:i===0?1:0,where:'home',week:(i===1?KIDW:ADULT).slice(),sess:{}}))});
+let mem = null, saveOk = true;
+let S;
+try { const raw = localStorage.getItem(KEY); S = raw ? JSON.parse(raw) : fresh(); if (!S || S.v !== 1 || !S.prof || S.prof.length !== 3) { S = fresh(); } } catch (e) { S = fresh(); saveOk = false; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { saveOk = false; } };
+const ui = {open:null,sel:null,backup:'',restore:'',msg:'',confirm:false};
+
+const pad = (n) => (n < 10 ? '0' : '') + n;
+const dkey = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const now = () => new Date();
+const todayIdx = () => (now().getDay() + 6) % 7;
+const P = () => S.prof[S.p];
+const isKid = () => S.p === 1;
+const repsFor = (r, unit) => { if (unit !== 'reps') { return r; } const g = P().goal; return g === 1 ? Math.max(5, r - 2) : (g === 2 ? r + 3 : r); };
+const dayType = () => P().week[todayIdx()];
+const baseItems = () => { const t = dayType(); if (isKid()) { return kidItems(t); } return (P().where === 'hotel' ? HOTEL : HOME)[t]; };
+const sess = (create) => { const k = dkey(now()); const pr = P(); if (!pr.sess[k] && create) { pr.sess[k] = {ex:{},hab:{}}; } return pr.sess[k]; };
+const lastSets = (name) => { const pr = P(), today = dkey(now()); const ds = Object.keys(pr.sess).filter((d) => d < today).sort().reverse(); for (const d of ds) { const s = pr.sess[d].ex[name]; if (s && s.some((x) => x.d)) { return s; } } return null; };
+const getSets = (b) => {
+  const cur = sess(false); if (cur && cur.ex[b[0]]) { return cur.ex[b[0]]; }
+  const unit = b[4] || 'reps', last = lastSets(b[0]);
+  if (last) { return last.map((x) => ({r:x.r,w:x.w,d:false})); }
+  const out = []; for (let i = 0; i < b[1]; i++) { out.push({r:repsFor(b[2], unit),w:b[3],d:false}); } return out;
+};
+const edit = (b, fn) => { const sets = getSets(b).map((x) => Object.assign({}, x)); fn(sets); sess(true).ex[b[0]] = sets; save(); };
+const itemDone = (b, i) => { if (b.length < 3) { const s = sess(false); return !!(s && s.hab[i]); } const sets = getSets(b); return sets.length > 0 && sets.every((x) => x.d); };
+
+function render() {
+  const a = ACC[S.p], t = TINT[S.p];
+  document.documentElement.style.setProperty('--acc', a); document.documentElement.style.setProperty('--tint', t);
+  document.getElementById('profs').innerHTML = NAMES.map((n, i) => '<button data-a="prof" data-v="' + i + '" aria-pressed="' + (i === S.p) + '">' + n + '</button>').join('');
+  const tabs = [['today','Today'],['week','Week'],['meals','Meals'],['supps','Supps'],['prog','Progress']];
+  document.getElementById('nav').innerHTML = tabs.map((x) => '<button data-a="tab" data-v="' + x[0] + '"' + (S.tab === x[0] ? ' aria-current="page"' : '') + '>' + x[1] + '</button>').join('');
+  const m = document.getElementById('main'), st = m.scrollTop;
+  m.innerHTML = ({today:vToday,week:vWeek,me:vMe,meals:vSoon,supps:vSoon,prog:vSoon})[S.tab]();
+  m.scrollTop = st;
+}
+function vToday() {
+  const pr = P(), type = dayType(), T = TYPES[type], kid = isKid(), items = baseItems();
+  const done = items.filter((b, i) => itemDone(b, i)).length;
+  const pct = items.length ? Math.round(100 * done / items.length) : 0;
+  const d = now();
+  let h = '<div class="col"><div class="hero"><span class="k">' + DAYFULL[todayIdx()] + ' ' + (d.getMonth() + 1) + '/' + d.getDate() + '</span><span class="t">' + T.t + '</span><span style="font-size:14px">' + T.d + '</span><span style="font-size:13px;line-height:1.35">' + GNOTE[kid ? 1 : 0][pr.goal] + '</span><div class="bar"><i style="width:' + pct + '%"></i></div><span style="font-size:13px">' + done + ' of ' + items.length + ' done</span></div>';
+  if (!kid) {
+    h += '<div class="col" style="gap:4px"><div class="seg"><button data-a="where" data-v="home" aria-pressed="' + (pr.where === 'home') + '">Home</button><button data-a="where" data-v="hotel" aria-pressed="' + (pr.where === 'hotel') + '">Hotel</button></div><span class="mute" style="padding:0 2px">' + (pr.where === 'hotel' ? 'Hotel gym: dumbbells, bench and the TRUE multi-gym (press, cable, leg press, leg extension and curl). No barbell.' : 'Home: dumbbells, bench, barbell, pull-up bar, leg extension and leg curl machines.') + '</span></div>';
+  }
+  items.forEach((b, i) => {
+    const dn = itemDone(b, i);
+    if (b.length < 3) {
+      h += '<div class="card"><button class="item" data-a="hab" data-v="' + i + '" aria-pressed="' + dn + '"><span class="box' + (dn ? ' on' : '') + '">' + (dn ? CHECK : '') + '</span><span style="display:flex;flex-direction:column;gap:2px;flex:1"><span class="lbl">' + b[0] + '</span><span class="mute">' + b[1] + '</span></span></button></div>';
+      return;
+    }
+    const unit = b[4] || 'reps', sets = getSets(b), last = lastSets(b[0]), open = ui.open === b[0], showW = b[3] > 0;
+    const lastTxt = last ? 'Last: ' + last.length + ' sets, ' + last[0].r + ' ' + unit + (showW ? ' at ' + last[0].w + ' lb' : '') : 'First time: sample start' + (showW ? ' (' + b[3] + ' lb)' : '');
+    const doneSets = sets.filter((x) => x.d).length;
+    h += '<div class="card"><button class="item" data-a="open" data-v="' + i + '" aria-expanded="' + open + '"><span class="box' + (dn ? ' on' : '') + '">' + (dn ? CHECK : '') + '</span><span style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:0"><span class="lbl">' + b[0] + '</span><span class="mute">' + lastTxt + '</span></span><span class="acc">' + doneSets + '/' + sets.length + ' sets</span></button>';
+    if (open) {
+      h += '<div class="sets">';
+      sets.forEach((s, si) => {
+        const beat = s.d && last && last[si] && (s.w > last[si].w || (s.w === last[si].w && s.r > last[si].r));
+        h += '<div class="setrow"><div class="row"><span style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600">Set ' + (si + 1) + (beat ? '<span class="tag">Beat last time</span>' : '') + '</span><button data-a="sd" data-v="' + i + ',' + si + '" aria-pressed="' + s.d + '" aria-label="Mark set ' + (si + 1) + ' done" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center"><span class="box' + (s.d ? ' on' : '') + '">' + (s.d ? CHECK : '') + '</span></button></div>';
+        h += '<div style="display:flex;gap:8px;align-items:center"><button class="step" data-a="rm" data-v="' + i + ',' + si + '" aria-label="Fewer ' + unit + '">-</button><span class="val" style="width:64px">' + s.r + ' ' + unit + '</span><button class="step" data-a="rp" data-v="' + i + ',' + si + '" aria-label="More ' + unit + '">+</button>';
+        if (showW) { h += '<span style="display:flex;gap:8px;align-items:center;margin-left:4px"><button class="step" data-a="wm" data-v="' + i + ',' + si + '" aria-label="Less weight">-</button><span class="val" style="width:52px">' + s.w + ' lb</span><button class="step" data-a="wp" data-v="' + i + ',' + si + '" aria-label="More weight">+</button></span>'; }
+        h += '</div></div>';
+      });
+      h += '<div style="display:flex;gap:8px;padding-top:8px"><button class="btn" style="flex:1" data-a="addset" data-v="' + i + '">Add a set</button><button class="btn grey" style="flex:1" data-a="dropset" data-v="' + i + '">Remove a set</button></div></div>';
+    }
+    h += '</div>';
+  });
+  h += '<span class="mute" style="padding:0 2px">' + (kid ? 'Simple habits. No numbers or weights for Jett.' : 'Your numbers save on this phone. New workouts start from what you did last time.') + '</span></div>';
+  return h;
+}
+function vWeek() {
+  const pr = P(), kid = isKid(), ti = todayIdx();
+  let h = '<div class="col"><span class="mute">Tap a day to change it. Choosing the cheat day moves it, so there is only ever one.</span>';
+  pr.week.forEach((ty, i) => {
+    const open = ui.sel === i;
+    h += '<button class="day" data-a="day" data-v="' + i + '" aria-expanded="' + open + '"><span class="dn">' + DAYAB[i] + '</span><span style="display:flex;flex-direction:column;flex:1;min-width:0"><span class="lbl">' + TYPES[ty].n + '</span><span class="mute">' + TYPES[ty].d + '</span></span>' + (i === ti ? '<span class="acc">Today</span>' : '') + '</button>';
+  });
+  if (ui.sel != null) {
+    const opts = kid ? ['Boxing','Sparring','Mobility','Off'] : ADULT;
+    h += '<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><span class="lbl">Change ' + DAYFULL[ui.sel] + ' to:</span><div style="display:flex;flex-wrap:wrap;gap:8px">' + opts.map((o) => '<button class="chip" data-a="setday" data-v="' + o + '" aria-pressed="' + (pr.week[ui.sel] === o) + '">' + TYPES[o].n + '</button>').join('') + '</div></div>';
+  }
+  return h + '</div>';
+}
+function vMe() {
+  const pr = P(), kid = isKid();
+  let h = '<div class="col" style="gap:18px"><div class="col" style="gap:8px"><h2 class="h2">Goal for ' + NAMES[S.p] + '</h2><div style="display:flex;flex-wrap:wrap;gap:8px">' + GOALS[kid ? 1 : 0].map((g, i) => '<button class="chip" data-a="goal" data-v="' + i + '" aria-pressed="' + (pr.goal === i) + '">' + g + '</button>').join('') + '</div><span class="mute">' + GNOTE[kid ? 1 : 0][pr.goal] + '</span></div>';
+  if (!kid) { h += '<div class="card" style="padding:12px 14px"><div class="lbl">Equipment</div><div class="mute">Home: dumbbells, bench, barbell, pull-up bar, leg extension and leg curl machines. Hotel: dumbbells, bench, and a TRUE multi-gym. Use the Home/Hotel switch on Today.</div></div>'; }
+  h += '<div class="card" style="padding:12px 14px"><div class="lbl">Foods to skip</div><div class="mute">Cottage cheese, broccoli, Brussels sprouts, mushrooms. None of them appear in the meals or grocery list.</div></div>';
+  h += '<div class="card" style="padding:14px;background:var(--tint);display:flex;flex-direction:column;gap:10px"><span style="font-size:14px;line-height:1.4">This profile lives only on this phone, in this browser. Nobody else can see it. If browser data is cleared or the phone changes, it is gone, so back it up.</span>' + (saveOk ? '' : '<span class="warn">Saving is blocked in this browser right now, so changes will not stick after you close the page. Use Back up often.</span>') + '<div style="display:flex;gap:8px"><button class="btn fill" style="flex:1" data-a="backup">Back up</button><button class="btn" style="flex:1" data-a="restoreopen">Restore</button></div>';
+  if (ui.msg && !ui.backup && !ui.restoring) { h += '<span class="mute">' + ui.msg + '</span>'; }
+  if (ui.backup) { h += '<span class="mute">' + (ui.msg || 'Copy this text and save it somewhere safe, like a note to yourself.') + '</span><textarea id="bk" readonly aria-label="Backup text">' + ui.backup + '</textarea>'; }
+  if (ui.restoring) { h += '<span class="mute">Paste your backup text here. This replaces everything on this phone.</span><textarea id="rs" aria-label="Paste backup text">' + (ui.pending || '') + '</textarea><button class="btn fill" data-a="dorestore">' + (ui.confirm ? 'Tap again to replace everything' : 'Restore from this text') + '</button>' + (ui.msg && !ui.backup ? '<span class="mute">' + ui.msg + '</span>' : ''); }
+  return h + '</div></div>';
+}
+function vSoon() {
+  const w = {meals:'Meals, recipes and the grocery list',supps:'Supplements and timing',prog:'Progress charts and the body log'}[S.tab];
+  return '<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:6px"><span class="lbl">' + w + '</span><span class="mute">Coming in the next build step. Your workout log is already saving, so nothing here is lost.</span></div>';
+}
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-a]'); if (!el) { return; }
+  const a = el.dataset.a, v = el.dataset.v, pr = P(), items = S.tab === 'today' ? baseItems() : [];
+  const pair = (v || '').split(',').map(Number);
+  if (a === 'prof') { S.p = +v; ui.open = null; ui.sel = null; ui.backup = ''; ui.restoring = false; }
+  else if (a === 'tab') { S.tab = v; ui.sel = null; }
+  else if (a === 'where') { pr.where = v; ui.open = null; }
+  else if (a === 'open') { const b = items[+v]; ui.open = ui.open === b[0] ? null : b[0]; }
+  else if (a === 'hab') { const s = sess(true); s.hab[+v] = !s.hab[+v]; }
+  else if (a === 'sd') { edit(items[pair[0]], (s) => { s[pair[1]].d = !s[pair[1]].d; }); }
+  else if (a === 'rm') { const b = items[pair[0]], u = b[4] || 'reps'; edit(b, (s) => { s[pair[1]].r = Math.max(1, s[pair[1]].r - (u === 'sec' ? 5 : 1)); s[pair[1]].d = false; }); }
+  else if (a === 'rp') { const b = items[pair[0]], u = b[4] || 'reps'; edit(b, (s) => { s[pair[1]].r += (u === 'sec' ? 5 : 1); s[pair[1]].d = false; }); }
+  else if (a === 'wm') { edit(items[pair[0]], (s) => { s[pair[1]].w = Math.max(0, s[pair[1]].w - 5); s[pair[1]].d = false; }); }
+  else if (a === 'wp') { edit(items[pair[0]], (s) => { s[pair[1]].w += 5; s[pair[1]].d = false; }); }
+  else if (a === 'addset') { edit(items[+v], (s) => { const l = s[s.length - 1] || {r:8,w:0}; s.push({r:l.r,w:l.w,d:false}); }); }
+  else if (a === 'dropset') { edit(items[+v], (s) => { if (s.length > 1) { s.pop(); } }); }
+  else if (a === 'day') { ui.sel = ui.sel === +v ? null : +v; }
+  else if (a === 'setday') {
+    if (v === 'Cheat') { pr.week = pr.week.map((x) => (x === 'Cheat' ? 'Rest' : x)); }
+    pr.week[ui.sel] = v; ui.sel = null;
+  }
+  else if (a === 'goal') { pr.goal = +v; }
+  else if (a === 'backup') { ui.restoring = false; ui.msg = ''; ui.backup = JSON.stringify(S); try { navigator.clipboard.writeText(ui.backup).then(() => { ui.msg = 'Copied. Paste it into a note to keep it.'; render(); }, () => { ui.msg = 'Could not copy automatically. Press and hold the text below to copy it.'; render(); }); } catch (err) { ui.msg = 'Could not copy automatically. Press and hold the text below to copy it.'; } }
+  else if (a === 'restoreopen') { ui.restoring = true; ui.backup = ''; ui.confirm = false; ui.msg = ''; ui.pending = ''; }
+  else if (a === 'dorestore') {
+    const txt = (document.getElementById('rs') || {}).value || ui.pending || '';
+    let obj = null; try { obj = JSON.parse(txt); } catch (err) { obj = null; }
+    if (!obj || obj.v !== 1 || !obj.prof || obj.prof.length !== 3) { ui.msg = 'That text is not a valid backup. Paste the whole thing.'; ui.confirm = false; ui.pending = txt; }
+    else if (!ui.confirm) { ui.confirm = true; ui.msg = ''; ui.pending = txt; }
+    else { S = obj; S.tab = 'me'; ui.restoring = false; ui.confirm = false; ui.pending = ''; ui.msg = 'Restored from your backup.'; }
+  }
+  save(); render();
+});
+render();
+try { if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) { navigator.serviceWorker.register("sw.js").catch(() => {}); } } catch (e) {}
+</script>
+</body>
+</html>
