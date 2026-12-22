@@ -104,9 +104,9 @@ const ADULT = ['Chest','Back','Legs','Abs','Full','Rest','Cheat'];
 const KIDW = ['Boxing','Sparring','Boxing','Sparring','Boxing','Off','Off'];
 const GOALS = [['Toned and defined','Build muscle','Lose fat'],['Build strength safely','Boxing energy','Simple habits']];
 const GNOTE = [['Defined: 8-12 reps, 60-90 sec rest, big savory meals sized to stay lean.','Muscle: 6-10 reps, heavier weights, 2 min rest, extra calories.','Fat loss: 12-15 reps, 45 sec rest, extra intervals.'],['Strength: bodyweight and play, no max lifts.','Boxing energy: fuel before and after practice.','Habits: simple routines, no numbers.']];
-const NAMES = ['Brother','Jett','Virginia'];
-const ACC = ['#0F5C54','#1D4ED8','#6B3FA0'];
-const TINT = ['#E1EFEC','#E3EAFB','#EBE3F5'];
+const NAMES = ['DJ','Jett','Virginia','Quinton'];
+const ACC = ['#0F5C54','#1D4ED8','#6B3FA0','#B45309'];
+const TINT = ['#E1EFEC','#E3EAFB','#EBE3F5','#FBEBD3'];
 const DAYAB = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const DAYFULL = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const MA = [
@@ -221,10 +221,11 @@ const SK = [
 const KEY = 'fit.v1';
 const CHECK = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3L12 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-const fresh = () => ({v:1,p:0,tab:'today',prof:[0,1,2].map((i) => ({goal:i===0?1:0,where:'home',week:(i===1?KIDW:ADULT).slice(),sess:{}}))});
+const freshProf = (i) => ({goal:(i===0||i===3)?1:0,where:'home',week:(i===1?KIDW:ADULT).slice(),sess:{}});
+const fresh = () => ({v:1,p:0,tab:'today',prof:[0,1,2,3].map(freshProf)});
 let mem = null, saveOk = true;
 let S;
-try { const raw = localStorage.getItem(KEY); S = raw ? JSON.parse(raw) : fresh(); if (!S || S.v !== 1 || !S.prof || S.prof.length !== 3) { S = fresh(); } } catch (e) { S = fresh(); saveOk = false; }
+try { const raw = localStorage.getItem(KEY); S = raw ? JSON.parse(raw) : fresh(); if (!S || S.v !== 1 || !S.prof || S.prof.length < 3) { S = fresh(); } else { while (S.prof.length < 4) { S.prof.push(freshProf(S.prof.length)); } } } catch (e) { S = fresh(); saveOk = false; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { saveOk = false; } };
 const ui = {pex:null,wo:0,mview:'plan',rec:null,open:null,sel:null,backup:'',restore:'',msg:'',confirm:false};
 
@@ -435,9 +436,9 @@ document.addEventListener('click', (e) => {
   else if (a === 'dorestore') {
     const txt = (document.getElementById('rs') || {}).value || ui.pending || '';
     let obj = null; try { obj = JSON.parse(txt); } catch (err) { obj = null; }
-    if (!obj || obj.v !== 1 || !obj.prof || obj.prof.length !== 3) { ui.msg = 'That text is not a valid backup. Paste the whole thing.'; ui.confirm = false; ui.pending = txt; }
+    if (!obj || obj.v !== 1 || !obj.prof || obj.prof.length < 3) { ui.msg = 'That text is not a valid backup. Paste the whole thing.'; ui.confirm = false; ui.pending = txt; }
     else if (!ui.confirm) { ui.confirm = true; ui.msg = ''; ui.pending = txt; }
-    else { S = obj; S.tab = 'me'; ui.restoring = false; ui.confirm = false; ui.pending = ''; ui.msg = 'Restored from your backup.'; }
+    else { S = obj; while (S.prof.length < 4) { S.prof.push(freshProf(S.prof.length)); } S.tab = 'me'; ui.restoring = false; ui.confirm = false; ui.pending = ''; ui.msg = 'Restored from your backup.'; }
   }
   save(); render();
 });
